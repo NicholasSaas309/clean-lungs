@@ -1,0 +1,1029 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CleanLungs® — Respiratory Support &amp; Lung Health</title>
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script defer src="https://cdn.raadsmetrics.com/code/5193-e9533396-b1ab-4025-9665-207421f34871"></script>
+<style>
+/* ─── TOKENS ─────────────────────────────────────────── */
+:root {
+  --primary:       #0F5C4A;
+  --primary-light: #157A62;
+  --primary-pale:  rgba(15,92,74,.10);
+  --accent:        #1E9E6A;
+  --accent-light:  #2FBF84;
+  --dark:          #0A3328;
+  --bg:            #F4F8F5;
+  --bg-alt:        #E7F1EA;
+  --text:          #11201B;
+  --muted:         #577066;
+  --border:        rgba(15,92,74,.14);
+  --white:         #ffffff;
+  --font-d:        'Poppins', system-ui, sans-serif;
+  --font-b:        'Inter', system-ui, sans-serif;
+  --radius:        16px;
+  --shadow:        0 6px 32px rgba(15,92,74,.12);
+}
+
+/* ─── RESET ──────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);font-size:17px;color:var(--text);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ─── UTILITIES ──────────────────────────────────────── */
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.sr{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.sr.visible{opacity:1;transform:none}
+.sr-left{opacity:0;transform:translateX(-28px);transition:opacity .65s ease,transform .65s ease}
+.sr-left.visible{opacity:1;transform:none}
+.sr-right{opacity:0;transform:translateX(28px);transition:opacity .65s ease,transform .65s ease}
+.sr-right.visible{opacity:1;transform:none}
+
+/* ─── BUTTONS ────────────────────────────────────────── */
+.btn-hero{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(180deg,var(--accent-light) 0%,var(--accent) 50%,var(--primary) 100%);
+  color:var(--white);font-family:var(--font-b);font-size:1.05rem;font-weight:700;
+  padding:18px 40px;border-radius:50px;border:none;cursor:pointer;
+  box-shadow:0 4px 24px rgba(30,158,106,.45),0 0 0 3px rgba(30,158,106,.18);
+  transition:transform .2s,box-shadow .2s;letter-spacing:.02em;text-transform:uppercase;
+}
+.btn-hero:hover{transform:translateY(-2px);box-shadow:0 8px 36px rgba(30,158,106,.55),0 0 0 4px rgba(30,158,106,.24)}
+.btn-hero svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;flex-shrink:0}
+
+.card-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:14px 20px;border-radius:50px;border:none;cursor:pointer;
+  font-family:var(--font-b);font-size:.95rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.03em;transition:transform .2s,box-shadow .2s;
+}
+.card-btn:hover{transform:translateY(-2px)}
+.card-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;flex-shrink:0}
+.btn-gold{
+  background:linear-gradient(180deg,var(--accent-light) 0%,var(--accent) 50%,var(--primary) 100%);
+  color:var(--white);box-shadow:0 4px 18px rgba(30,158,106,.40);
+}
+.btn-gold:hover{box-shadow:0 6px 24px rgba(30,158,106,.55)}
+.btn-gray{
+  background:linear-gradient(180deg,#C7D4CC 0%,#A2B5AB 100%);
+  color:#11201B;box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+
+/* ─── HEADER ─────────────────────────────────────────── */
+#header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,51,40,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(47,191,132,.20);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1160px;margin:0 auto;padding:0 24px;height:64px;
+}
+.header-logo{display:flex;align-items:center;gap:9px;font-family:var(--font-d);font-weight:800;font-size:1.25rem;color:var(--white);letter-spacing:-.01em}
+.header-logo span{color:var(--accent-light)}
+.header-logo svg{width:26px;height:26px;stroke:var(--accent-light);fill:none;stroke-width:1.8;flex-shrink:0}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:rgba(255,255,255,.75);font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{
+  background:var(--accent);color:var(--white);padding:9px 22px;border-radius:50px;
+  font-size:.88rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  transition:background .2s,transform .2s;
+}
+.nav-cta:hover{background:var(--accent-light);transform:translateY(-1px)}
+@media(max-width:768px){.nav-links{display:none}}
+
+/* ─── HERO ───────────────────────────────────────────── */
+#hero{background:linear-gradient(135deg,var(--dark) 0%,#0C3E31 60%,#0F4C3C 100%);padding:80px 0 60px;overflow:hidden;position:relative}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center;position:relative;z-index:1}
+.hero-badge{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent-light);padding:6px 14px;margin-bottom:20px;
+  border-left:3px solid var(--accent);background:rgba(47,191,132,.12);
+}
+.hero-title{font-family:var(--font-d);font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.15;color:var(--white);margin-bottom:20px}
+.hero-title em{color:var(--accent-light);font-style:normal}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:28px;max-width:540px}
+.hero-bullets{list-style:none;margin-bottom:36px;display:flex;flex-direction:column;gap:10px}
+.hero-bullets li{display:flex;align-items:center;gap:12px;font-size:.97rem;color:rgba(255,255,255,.88);font-weight:500}
+.hero-bullets li::before{
+  content:'';display:block;width:22px;height:22px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent-light),var(--accent));
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpolyline points='10 3 5 9 2 6' stroke='%23fff' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size:contain;background-repeat:no-repeat;background-position:center;
+  box-shadow:0 2px 8px rgba(30,158,106,.4);
+}
+.hero-img-wrap{position:relative;display:flex;justify-content:center;align-items:center}
+.hero-img{max-width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(30,158,106,.35));animation:float 5s ease-in-out infinite}
+.hero-img-wrap::after{
+  content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
+  width:60%;height:20px;border-radius:50%;background:rgba(30,158,106,.25);
+  filter:blur(12px);animation:shadowPulse 5s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes shadowPulse{0%,100%{opacity:.6;transform:translateX(-50%) scaleX(1)}50%{opacity:.3;transform:translateX(-50%) scaleX(.8)}}
+@media(max-width:900px){
+  #hero{padding:40px 0 40px}
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-bullets{align-items:center}
+  .hero-img-wrap{max-width:360px;margin:0 auto}
+}
+
+/* ─── MARQUEE ────────────────────────────────────────── */
+#marquee{background:var(--accent);padding:14px 0;overflow:hidden}
+.marquee-track{display:flex;gap:0;animation:marqueeScroll 30s linear infinite}
+.marquee-item{
+  white-space:nowrap;padding:0 28px;font-size:.85rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--white);
+  display:flex;align-items:center;gap:10px;
+}
+.marquee-item::after{content:'◆';color:rgba(255,255,255,.4);font-size:.55rem}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── SECTION COMMON ─────────────────────────────────── */
+.section-label{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.section-title{font-family:var(--font-d);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;line-height:1.2;color:var(--text);margin-bottom:16px}
+.section-sub{font-size:1rem;color:var(--muted);max-width:600px;margin:0 auto 48px}
+
+/* ─── BENEFITS ───────────────────────────────────────── */
+#benefits{background:var(--dark);padding:80px 0}
+#benefits .section-label{color:var(--accent-light)}
+#benefits .section-title{color:var(--white)}
+.benefits-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:48px}
+@media(max-width:1000px) and (min-width:601px){.benefits-grid{grid-template-columns:repeat(2,1fr)}.benefit-card:last-child{grid-column:1/-1;max-width:calc(50% - 10px);margin:0 auto;width:100%}}
+@media(max-width:600px){.benefits-grid{grid-template-columns:1fr;gap:16px}.benefit-card:last-child{grid-column:auto;max-width:100%;margin:0}}
+.benefit-card{background:rgba(255,255,255,.04);border:1px solid rgba(47,191,132,.2);border-radius:var(--radius);padding:28px 24px;transition:transform .3s,border-color .3s}
+.benefit-card:hover{transform:translateY(-4px);border-color:rgba(47,191,132,.4)}
+.benefit-icon{width:48px;height:48px;border-radius:12px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;background:rgba(47,191,132,.12)}
+.benefit-icon svg{width:24px;height:24px;stroke:var(--accent-light);fill:none;stroke-width:1.8}
+.benefit-title{font-family:var(--font-d);font-size:1.05rem;font-weight:700;color:var(--white);margin-bottom:8px}
+.benefit-text{font-size:.9rem;color:rgba(255,255,255,.65);line-height:1.6}
+
+/* ─── TRUST SEALS ────────────────────────────────────── */
+#trust{background:var(--bg);padding:48px 0;text-align:center}
+.trust-seals{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;max-width:560px;margin:0 auto}
+.trust-seals img{height:84px;width:auto}
+#trust p{margin-top:24px;font-size:.88rem;color:var(--muted);max-width:560px;margin-left:auto;margin-right:auto}
+
+/* ─── INGREDIENTS ────────────────────────────────────── */
+#ingredients{background:var(--white);padding:80px 0;text-align:center}
+.ingredients-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-top:48px}
+.ing-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:28px 20px;transition:box-shadow .3s}
+.ing-card:hover{box-shadow:var(--shadow)}
+.ing-icon{width:56px;height:56px;border-radius:50%;background:var(--primary-pale);border:2px solid rgba(47,191,132,.2);margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
+.ing-icon svg{width:26px;height:26px;stroke:var(--primary);fill:none;stroke-width:1.8}
+.ing-title{font-family:var(--font-d);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:6px}
+.ing-text{font-size:.85rem;color:var(--muted);line-height:1.5}
+.ing-full-list{max-width:760px;margin:44px auto 0;font-size:.88rem;color:var(--muted);line-height:1.7;border-top:1px solid var(--border);padding-top:28px}
+.ing-full-list strong{color:var(--text);display:block;margin-bottom:8px;font-family:var(--font-d);font-size:.95rem}
+.ing-directions{max-width:760px;margin:28px auto 0;font-size:.88rem;color:var(--muted);line-height:1.7}
+.ing-directions strong{color:var(--text);display:block;margin-bottom:8px;font-family:var(--font-d);font-size:.95rem}
+
+/* ─── SHIPPING ───────────────────────────────────────── */
+#shipping{background:var(--dark);padding:60px 0;position:relative;margin-top:-2px;margin-bottom:-2px}
+#shipping::before{content:'';position:absolute;top:-48px;left:0;right:0;height:50px;display:block}
+#shipping::after{content:'';position:absolute;bottom:-48px;left:0;right:0;height:50px;display:block}
+.shipping-inner{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;text-align:center}
+.shipping-icon{width:96px;height:96px;border-radius:50%;background:rgba(47,191,132,.14);border:2px solid rgba(47,191,132,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.shipping-icon svg{width:44px;height:44px;stroke:var(--accent-light);fill:none;stroke-width:1.6}
+.shipping-text h3{font-family:var(--font-d);font-size:1.5rem;color:var(--white);margin-bottom:8px}
+.shipping-text p{color:rgba(255,255,255,.7);font-size:.95rem;max-width:420px}
+
+/* ─── PRICING WIDGET ─────────────────────────────────── */
+#pricing,#pricing2{padding:80px 0}
+.pricing-intro{text-align:center;margin-bottom:48px}
+
+.pricing-widget{
+  display:grid;grid-template-columns:1.05fr 1fr;
+  max-width:100%;margin:0 auto;
+  background:var(--white);border-radius:20px;
+  box-shadow:0 8px 48px rgba(15,92,74,.14);
+  border:1px solid rgba(15,92,74,.15);
+}
+.pw-image{
+  background:var(--bg-alt);border-radius:20px 0 0 20px;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;min-height:440px;
+}
+.pw-image img{max-width:100%;height:auto;object-fit:contain}
+.pw-selector{padding:32px 28px;display:flex;flex-direction:column;gap:14px}
+.pw-stars{color:#1E9E6A;font-size:2rem;letter-spacing:5px;line-height:1;margin-bottom:4px}
+.pw-title-brand{font-size:1.55rem;font-weight:800;color:#0A0A0A;display:block;margin-bottom:2px;letter-spacing:.01em;font-family:var(--font-b)}
+.pw-title-name{font-size:3.2rem;font-weight:900;color:#080808;line-height:.92;text-transform:uppercase;font-family:var(--font-d);letter-spacing:-.03em;display:block;margin-bottom:8px}
+.pw-options{display:flex;flex-direction:column;gap:10px;padding-top:14px}
+.pw-option{
+  display:flex;align-items:center;gap:12px;padding:13px 14px;
+  border:1.5px solid #D4D4D4;border-radius:12px;
+  cursor:pointer;position:relative;transition:border-color .2s;user-select:none;
+}
+.pw-option.selected{border:2.5px solid #0F5C4A}
+.pw-radio-dot{
+  width:20px;height:20px;border-radius:50%;
+  border:2px solid #C4C4C4;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s;
+}
+.pw-option.selected .pw-radio-dot{border-color:#0F5C4A}
+.pw-radio-dot::after{content:'';width:10px;height:10px;border-radius:50%;background:transparent;transition:background .2s}
+.pw-option.selected .pw-radio-dot::after{background:#0F5C4A}
+.pw-info{flex:1;display:flex;flex-direction:column;gap:1px}
+.pw-pkg{font-size:.85rem;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.04em}
+.pw-days{font-size:.75rem;color:var(--muted);font-weight:500}
+.pw-price{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.pw-total{font-size:.75rem;color:#9A9A9A;line-height:1.4}
+.pw-per{font-size:.95rem;font-weight:800;color:var(--text);white-space:nowrap}
+.pw-ship{font-size:.75rem;font-weight:700;white-space:nowrap}
+.pw-ship.free{color:#1E9E6A}
+.pw-ship.paid{color:#EB2828}
+.pw-badge{
+  position:absolute;top:-13px;right:14px;
+  background:var(--accent-light);color:#06231B;
+  font-size:.7rem;font-weight:800;
+  padding:3px 10px;border-radius:50px;
+  letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+}
+.pw-cta-btn{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;padding:18px 24px;border-radius:50px;
+  background:var(--primary);color:var(--white);
+  font-family:var(--font-b);font-size:1.1rem;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;
+  transition:background .2s,transform .2s;margin-top:4px;
+  position:relative;overflow:hidden;
+}
+.pw-cta-btn::after{
+  content:'';position:absolute;top:0;left:-120%;
+  width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+  animation:btnShimmer 2.4s ease-in-out infinite;
+}
+@keyframes btnShimmer{0%{left:-120%}55%,100%{left:160%}}
+.pw-cta-btn:hover{background:var(--primary-light);transform:translateY(-2px)}
+.pw-payments{max-width:160px;margin:0 auto;opacity:.7}
+@media(max-width:768px){
+  .pricing-widget{grid-template-columns:1fr;border:none;border-radius:0;box-shadow:none;background:transparent}
+  .pw-image{display:flex;border-radius:0;min-height:0;padding:12px;background:transparent}
+  .pw-image img{width:100%;height:auto;object-fit:contain;max-height:280px}
+  .pw-selector{padding:16px;gap:8px}
+  .pw-stars{font-size:1.5rem;margin-bottom:0}
+  .pw-title-brand{font-size:1.2rem;margin-bottom:0}
+  .pw-title-name{font-size:2rem;margin-bottom:4px;line-height:.95}
+  .pw-options{gap:8px;padding-top:12px}
+  .pw-option{padding:10px 12px}
+  .pw-pkg{font-size:.82rem}
+  .pw-days{font-size:.72rem}
+  .pw-total{font-size:.72rem}
+  .pw-per{font-size:.9rem}
+  .pw-ship{font-size:.72rem}
+  .pw-cta-btn{padding:15px 20px;font-size:1rem;margin-top:2px}
+  .pw-payments{margin-top:4px}
+}
+
+/* ─── GUARANTEE ──────────────────────────────────────── */
+#guarantee{padding:80px 0;position:relative;margin-top:-2px;margin-bottom:-2px;background:linear-gradient(180deg,#E7F1EA 0%,#CFE6D8 100%)}
+.guarantee-inner{display:flex;align-items:center;gap:48px;flex-wrap:wrap;justify-content:center}
+.guarantee-seal{max-width:200px;flex-shrink:0}
+.guarantee-text h2{font-family:var(--font-d);font-size:1.8rem;font-weight:800;color:var(--primary);margin-bottom:12px}
+.guarantee-text p{color:var(--muted);font-size:.97rem;line-height:1.7;max-width:520px}
+
+/* ─── VIDEO TESTIMONIALS ──────────────────────────────── */
+#video-testimonials{background:var(--bg);padding:80px 0}
+.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:48px;max-width:760px;margin-left:auto;margin-right:auto}
+@media(max-width:900px){.video-grid{grid-template-columns:1fr;max-width:420px}}
+.video-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 20px rgba(15,92,74,.08);transition:transform .3s,box-shadow .3s}
+.video-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.video-frame{position:relative;background:var(--dark)}
+.video-frame video{display:block;width:100%;aspect-ratio:9/16;max-height:520px;background:var(--dark);object-fit:cover}
+.video-mute-btn{
+  position:absolute;bottom:14px;right:14px;width:40px;height:40px;border-radius:50%;
+  background:rgba(10,51,40,.55);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s;
+}
+.video-mute-btn:hover{background:rgba(10,51,40,.75);transform:translateY(-2px)}
+.video-mute-btn svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;flex-shrink:0}
+.video-caption{padding:16px 18px}
+.video-name{font-family:var(--font-d);font-size:.98rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.video-role{font-size:.82rem;color:var(--muted)}
+/* ─── WRITTEN TESTIMONIALS ─────────────────────────────── */
+#testimonials{background:var(--white);padding:80px 0}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+@media(max-width:900px){.testimonial-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.testimonial-grid{grid-template-columns:1fr}}
+.testimonial-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .3s}
+.testimonial-card:hover{box-shadow:var(--shadow)}
+.testimonial-stars{color:var(--accent);font-size:1.05rem;letter-spacing:2px}
+.testimonial-text{font-size:.92rem;color:var(--muted);line-height:1.65;flex:1}
+.testimonial-foot{display:flex;align-items:center;gap:10px}
+.testimonial-avatar{width:38px;height:38px;border-radius:50%;background:var(--primary-pale);color:var(--primary);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:700;font-size:.95rem;flex-shrink:0}
+.testimonial-name{font-size:.88rem;font-weight:700;color:var(--text)}
+.testimonial-loc{font-size:.78rem;color:var(--muted)}
+.verified-badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--primary);margin-top:2px}
+.verified-badge svg{width:13px;height:13px;stroke:var(--primary);fill:none;stroke-width:2.4}
+
+/* ─── FAQ ────────────────────────────────────────────── */
+#faq{background:var(--bg);padding:80px 0}
+.faq-list{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--white)}
+.faq-q{width:100%;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:none;cursor:pointer;font-family:var(--font-b);font-size:.97rem;font-weight:600;color:var(--text);text-align:left}
+.faq-q svg{width:20px;height:20px;stroke:var(--primary);stroke-width:2;fill:none;flex-shrink:0;transition:transform .3s}
+.faq-q.open svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;padding:0 20px;font-size:.92rem;color:var(--muted);line-height:1.7;transition:max-height .4s ease,padding .4s ease}
+.faq-a.open{max-height:300px;padding:0 20px 16px}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+#footer{background:var(--dark);padding:40px 24px;text-align:center;border-top:1px solid rgba(47,191,132,.15)}
+.footer-logo{font-family:var(--font-d);font-size:1.4rem;font-weight:800;color:var(--white);margin-bottom:16px}
+.footer-logo span{color:var(--accent-light)}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-bottom:20px}
+.footer-links a{font-size:.82rem;color:rgba(255,255,255,.5);transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+.footer-disclaimer{font-size:.78rem;color:rgba(255,255,255,.3);max-width:800px;margin:0 auto;line-height:1.5}
+.footer-copyright{font-size:.78rem;color:rgba(255,255,255,.35);margin-top:14px}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     HEADER
+══════════════════════════════════════ -->
+<header id="header">
+  <div class="header-inner">
+    <a href="javascript:void(0)" class="header-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 3v7"></path><path d="M12 10c0 5-3 7-5 7s-3-2-3-5c0-3 2-6 5-7"></path><path d="M12 10c0 5 3 7 5 7s3-2 3-5c0-3-2-6-5-7"></path></svg>
+      Clean<span>Lungs</span>®
+    </a>
+    <ul class="nav-links">
+      <li><a href="javascript:void(0)" onclick="document.getElementById('benefits').scrollIntoView({behavior:'smooth'})">Benefits</a></li>
+      <li><a href="javascript:void(0)" onclick="document.getElementById('ingredients').scrollIntoView({behavior:'smooth'})">Formula</a></li>
+      <li><a href="javascript:void(0)" onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">FAQ</a></li>
+    </ul>
+    <a href="https://buygoods.com/secure/checkout.html?sessid2=sessid20261220135817038&amp;aff_id=21106&amp;account_id=13943&amp;product_codename=csp6&amp;redirect=aHR0cHM6Ly9nZXRjbGVhbmx1bmdzLmNvbS9iZy92Mi91cHNlbGwta2l0Ni8%2FcGFyYW09dnNsYmc%3D" class="nav-cta">Order Now</a>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section id="hero">
+
+  <!-- Hero BG Decorations -->
+  <svg class="hero-bg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden">
+    <defs>
+      <radialGradient id="glowNavy" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#157A62" stop-opacity="0.30"></stop>
+        <stop offset="100%" stop-color="#157A62" stop-opacity="0"></stop>
+      </radialGradient>
+      <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#2FBF84" stop-opacity="0.22"></stop>
+        <stop offset="100%" stop-color="#2FBF84" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+
+    <!-- Radial glows -->
+    <ellipse cx="980" cy="160" rx="300" ry="220" fill="url(#glowNavy)"></ellipse>
+    <ellipse cx="860" cy="370" rx="220" ry="160" fill="url(#glowGold)"></ellipse>
+
+    <!-- Capsule pill shapes -->
+    <rect x="930" y="70" width="60" height="24" rx="12" fill="none" stroke="#2FBF84" stroke-width="2.5" opacity="0.38" transform="rotate(-20 960 82)"></rect>
+    <rect x="930" y="70" width="30" height="24" rx="12" fill="#2FBF84" opacity="0.14" transform="rotate(-20 960 82)"></rect>
+
+    <circle cx="1090" cy="210" r="30" fill="none" stroke="#157A62" stroke-width="2" opacity="0.32" stroke-dasharray="4 4"></circle>
+    <circle cx="1090" cy="210" r="18" fill="#157A62" opacity="0.10"></circle>
+
+    <rect x="850" y="290" width="46" height="18" rx="9" fill="none" stroke="#1E9E6A" stroke-width="1.8" opacity="0.30" transform="rotate(15 873 299)"></rect>
+
+    <circle cx="1150" cy="130" r="16" fill="none" stroke="#157A62" stroke-width="1.5" opacity="0.30"></circle>
+    <circle cx="1150" cy="130" r="7" fill="#157A62" opacity="0.14"></circle>
+
+    <circle cx="1020" cy="340" r="14" fill="none" stroke="#2FBF84" stroke-width="1.5" opacity="0.24"></circle>
+    <circle cx="1020" cy="340" r="5" fill="#2FBF84" opacity="0.16"></circle>
+
+    <!-- Botanical leaf shapes -->
+    <path d="M920,400 C932,358 966,338 984,368 C962,408 930,424 920,400Z" fill="#157A62" opacity="0.14"></path>
+    <path d="M870,370 C882,328 916,310 930,340 C908,380 876,394 870,370Z" fill="#1E9E6A" opacity="0.11"></path>
+    <path d="M940,430 C956,390 988,374 1002,404 C982,442 950,454 940,430Z" fill="#2FBF84" opacity="0.10"></path>
+
+    <!-- Sparkle dots -->
+    <circle cx="918" cy="148" r="2.5" fill="#2FBF84" opacity="0.70"></circle>
+    <circle cx="1105" cy="168" r="2" fill="#157A62" opacity="0.60"></circle>
+    <circle cx="848" cy="238" r="2" fill="#2FBF84" opacity="0.50"></circle>
+    <circle cx="1058" cy="290" r="1.8" fill="#1E9E6A" opacity="0.55"></circle>
+    <circle cx="996" cy="112" r="1.6" fill="#2FBF84" opacity="0.65"></circle>
+    <circle cx="1130" cy="272" r="1.8" fill="#2FBF84" opacity="0.45"></circle>
+    <circle cx="864" cy="180" r="1.5" fill="#157A62" opacity="0.50"></circle>
+  </svg>
+
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-badge">Respiratory Wellness Botanical Spray</p>
+        <h1 class="hero-title">Breathe Easier. <span style="white-space:nowrap">Feel Lighter.</span><br><em>Naturally. Every Day.</em></h1>
+        <p class="hero-sub">CleanLungs® is a botanical spray formulated to support respiratory wellness and healthy lung function — crafted for adults who want to care for their breathing as part of a healthy daily routine.</p>
+        <ul class="hero-bullets">
+          <li>Supports Healthy Lung Capacity</li>
+          <li>Helps Maintain Clear, Open Airways</li>
+          <li>Promotes Natural Respiratory Defense</li>
+        </ul>
+        <a href="https://buygoods.com/secure/checkout.html?sessid2=sessid20261220135817038&amp;aff_id=21106&amp;account_id=13943&amp;product_codename=csp6&amp;redirect=aHR0cHM6Ly9nZXRjbGVhbmx1bmdzLmNvbS9iZy92Mi91cHNlbGwta2l0Ni8%2FcGFyYW09dnNsYmc%3D" class="btn-hero">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"></path></svg>
+          Get CleanLungs Now
+        </a>
+
+      </div>
+      <div class="hero-img-wrap sr-right visible">
+        <img src="assets/kits/6.png" alt="CleanLungs® — Respiratory Support &amp; Lung Health Spray" class="hero-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     MARQUEE
+══════════════════════════════════════ -->
+<div id="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">Respiratory Support</span>
+    <span class="marquee-item">Healthy Lung Capacity</span>
+    <span class="marquee-item">Clear, Open Airways</span>
+    <span class="marquee-item">Natural Respiratory Defense</span>
+    <span class="marquee-item">Botanical Formula</span>
+    <span class="marquee-item">Non-GMO</span>
+    <span class="marquee-item">Made In The USA</span>
+    <span class="marquee-item">60-Day Guarantee</span>
+    <span class="marquee-item">Respiratory Support</span>
+    <span class="marquee-item">Healthy Lung Capacity</span>
+    <span class="marquee-item">Clear, Open Airways</span>
+    <span class="marquee-item">Natural Respiratory Defense</span>
+    <span class="marquee-item">Botanical Formula</span>
+    <span class="marquee-item">Non-GMO</span>
+    <span class="marquee-item">Made In The USA</span>
+    <span class="marquee-item">60-Day Guarantee</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BENEFITS
+══════════════════════════════════════ -->
+<section id="benefits">
+  <div class="container">
+    <span class="section-label sr" style="display:block;text-align:center">Why CleanLungs® Works</span>
+    <h2 class="section-title sr" style="text-align:center;color:var(--white)">5 Ways CleanLungs® Supports Your Breathing</h2>
+    <div class="benefits-grid">
+
+      <div class="benefit-card sr">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3v7"></path><path d="M12 10c0 5-3 7-5 7s-3-2-3-5c0-3 2-6 5-7"></path><path d="M12 10c0 5 3 7 5 7s3-2 3-5c0-3-2-6-5-7"></path></svg>
+        </div>
+        <h3 class="benefit-title">Healthy Lung Capacity</h3>
+        <p class="benefit-text">A botanical blend formulated to support healthy lung capacity and everyday respiratory wellness.</p>
+      </div>
+
+      <div class="benefit-card sr">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 12h4l2 5 4-10 2 5h6"></path></svg>
+        </div>
+        <h3 class="benefit-title">Clear, Open Airways</h3>
+        <p class="benefit-text">Helps maintain clear, open airways so breathing stays comfortable throughout your day.</p>
+      </div>
+
+      <div class="benefit-card sr">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"></path><path d="M9 12l2 2 4-4"></path></svg>
+        </div>
+        <h3 class="benefit-title">Natural Respiratory Defense</h3>
+        <p class="benefit-text">Supports the natural defenses of your respiratory system with a thoughtfully crafted botanical formula.</p>
+      </div>
+
+      <div class="benefit-card sr">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2l1 4-1 4-1-4z"></path><path d="M5 10c2 1 3 3 3 6s-1 5-3 6"></path><path d="M19 10c-2 1-3 3-3 6s1 5 3 6"></path><circle cx="12" cy="14" r="3"></circle></svg>
+        </div>
+        <h3 class="benefit-title">Easy Daily Spray</h3>
+        <p class="benefit-text">A simple spray format makes it easy to add to your daily wellness routine — no pills, no mixing, no hassle.</p>
+      </div>
+
+      <div class="benefit-card sr">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <h3 class="benefit-title">100% Natural &amp; Non-GMO</h3>
+        <p class="benefit-text">Free from GMOs and made in an FDA-registered, GMP-certified facility in the USA under strict quality standards.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TRUST SEALS
+══════════════════════════════════════ -->
+<section id="trust">
+  <div class="container">
+    <div class="trust-seals sr">
+      <img src="assets/img/gmp.png" alt="GMP Certified">
+      <img src="assets/img/foreign.png" alt="Premium Ingredients">
+      <img src="assets/img/gmo.png" alt="Non-GMO">
+    </div>
+    <p class="sr">This formula is proudly crafted in the United States of America using premium ingredients sourced from around the world.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     INGREDIENTS
+══════════════════════════════════════ -->
+<section id="ingredients">
+  <div class="container">
+    <span class="section-label sr" style="display:block;text-align:center">The Formula</span>
+    <h2 class="section-title sr" style="text-align:center">What Makes CleanLungs® Different</h2>
+    <p class="section-sub sr" style="text-align:center">Every bottle is crafted with a clean, plant-based botanical complex formulated for everyday respiratory wellness.</p>
+    <div class="ingredients-grid">
+
+      <div class="ing-card sr">
+        <div class="ing-icon">
+          <svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6"></path></svg>
+        </div>
+        <h4 class="ing-title">Botanical Extracts</h4>
+        <p class="ing-text">A blend of traditional botanical extracts selected to support respiratory wellness and healthy breathing.</p>
+      </div>
+
+      <div class="ing-card sr">
+        <div class="ing-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3v7"></path><path d="M12 10c0 5-3 7-5 7s-3-2-3-5c0-3 2-6 5-7"></path><path d="M12 10c0 5 3 7 5 7s3-2 3-5c0-3-2-6-5-7"></path></svg>
+        </div>
+        <h4 class="ing-title">Respiratory Support</h4>
+        <p class="ing-text">Formulated to help maintain clear, open airways and support healthy lung capacity day after day.</p>
+      </div>
+
+      <div class="ing-card sr">
+        <div class="ing-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"></path><path d="M9 12l2 2 4-4"></path></svg>
+        </div>
+        <h4 class="ing-title">Natural Defense</h4>
+        <p class="ing-text">Crafted to support the natural defenses of your respiratory system as part of a healthy lifestyle.</p>
+      </div>
+
+    </div>
+
+    <div class="ing-full-list sr">
+      <strong>A Clean, Botanical Approach</strong>
+      CleanLungs® is a botanical spray formulated to support respiratory wellness, healthy lung capacity, clear and open airways, and your body's natural respiratory defenses. It is designed as everyday support for your breathing — not as a treatment, cure, or prevention for any disease.
+    </div>
+    <div class="ing-directions sr">
+      <strong>Directions For Use</strong>
+      Use the spray as directed on the label as part of your daily routine. For best results, use consistently alongside a healthy lifestyle. Consult a healthcare professional before use if you have a pre-existing medical condition, are pregnant or nursing, or are taking prescription medication.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SHIPPING + WAVES
+══════════════════════════════════════ -->
+<div style="position:relative;margin-top:0">
+  <svg viewBox="0 0 1200 50" preserveAspectRatio="none" style="display:block;width:100%;height:50px" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,32 C150,4 350,48 600,24 C850,4 1050,48 1200,32 L1200,50 L0,50Z" fill="#0A3328"></path>
+  </svg>
+</div>
+<section id="shipping">
+  <div class="container">
+    <div class="shipping-inner">
+      <div class="shipping-icon sr">
+        <svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><path d="M1 3l16 16"></path><path d="M14 6h4l4 4v5h-3"></path><circle cx="6" cy="19" r="2"></circle><circle cx="18" cy="19" r="2"></circle></svg>
+      </div>
+      <div class="shipping-text sr">
+        <h3>Fast &amp; Secure Delivery</h3>
+        <p>Every order is packed with care and shipped quickly so you can start your routine without delay. Orders of 6 bottles qualify for free, fast US shipping.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div style="position:relative;margin-bottom:0">
+  <svg viewBox="0 0 1200 50" preserveAspectRatio="none" style="display:block;width:100%;height:50px" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,16 C150,48 350,0 600,24 C850,48 1050,0 1200,16 L1200,50 L0,50Z" fill="#0A3328" transform="scale(1,-1) translate(0,-50)"></path>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════════════
+     VIDEO TESTIMONIALS
+══════════════════════════════════════ -->
+<section id="video-testimonials">
+  <div class="container">
+    <span class="section-label sr" style="display:block;text-align:center">Real Customers, Real Stories</span>
+    <h2 class="section-title sr" style="text-align:center">Hear From People Who Use CleanLungs®</h2>
+    <p class="section-sub sr" style="text-align:center">Watch real customers share their honest experience with CleanLungs®.</p>
+
+    <div class="video-grid">
+
+      <div class="video-card sr">
+        <div class="video-frame">
+          <video muted="" loop="" playsinline="" preload="metadata" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 640'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230C3E31'/%3E%3Cstop offset='100%25' stop-color='%231E9E6A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='360' height='640' fill='url(%23g1)'/%3E%3Ccircle cx='180' cy='300' r='52' fill='%23ffffff' fill-opacity='0.16'/%3E%3Ccircle cx='180' cy='300' r='36' fill='%232FBF84'/%3E%3Cpolygon points='170,282 170,318 202,300' fill='%230A3328'/%3E%3C/svg%3E">
+            <source src="assets/videos/depoimento-1.mp4" type="video/mp4">
+          </video>
+          <button class="video-mute-btn" onclick="toggleMute(this)" aria-label="Ativar ou desativar o som do vídeo">
+            <svg class="icon-muted" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+            <svg class="icon-unmuted" viewBox="0 0 24 24" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 010 7.07"></path><path d="M19.07 4.93a10 10 0 010 14.14"></path></svg>
+          </button>
+        </div>
+        <div class="video-caption">
+          <p class="video-name">James R.</p>
+          <p class="video-role">Verified Customer — used for 90 days</p>
+        </div>
+      </div>
+
+      <div class="video-card sr">
+        <div class="video-frame">
+          <video muted="" loop="" playsinline="" preload="metadata" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 640'%3E%3Cdefs%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230C3E31'/%3E%3Cstop offset='100%25' stop-color='%231E9E6A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='360' height='640' fill='url(%23g2)'/%3E%3Ccircle cx='180' cy='300' r='52' fill='%23ffffff' fill-opacity='0.16'/%3E%3Ccircle cx='180' cy='300' r='36' fill='%232FBF84'/%3E%3Cpolygon points='170,282 170,318 202,300' fill='%230A3328'/%3E%3C/svg%3E">
+            <source src="assets/videos/depoimento-2.mp4" type="video/mp4">
+          </video>
+          <button class="video-mute-btn" onclick="toggleMute(this)" aria-label="Ativar ou desativar o som do vídeo">
+            <svg class="icon-muted" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+            <svg class="icon-unmuted" viewBox="0 0 24 24" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 010 7.07"></path><path d="M19.07 4.93a10 10 0 010 14.14"></path></svg>
+          </button>
+        </div>
+        <div class="video-caption">
+          <p class="video-name">Carlos M.</p>
+          <p class="video-role">Verified Customer — used for 60 days</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PRICING #1
+══════════════════════════════════════ -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-intro">
+      <span class="section-label sr">Limited Time Offer</span>
+      <h2 class="section-title sr">Claim Your Discounted CleanLungs Below</h2>
+      <p class="section-sub sr">The longer your supply, the better your routine — and the bigger your savings.</p>
+    </div>
+    <div class="pricing-widget sr">
+      <div class="pw-image">
+        <img src="assets/kits/6.png" alt="CleanLungs® — Respiratory Support &amp; Lung Health Spray">
+      </div>
+      <div class="pw-selector">
+        <div class="pw-stars">★★★★★</div>
+        <div>
+          <span class="pw-title-brand">CleanLungs®</span>
+          <span class="pw-title-name">RESPIRATORY<br>SPRAY</span>
+        </div>
+        <div class="pw-options">
+          <div class="pw-option selected" data-href="https://buygoods.com/secure/checkout.html?sessid2=sessid20261220135817038&amp;aff_id=21106&amp;account_id=13943&amp;product_codename=csp6&amp;redirect=aHR0cHM6Ly9nZXRjbGVhbmx1bmdzLmNvbS9iZy92Mi91cHNlbGwta2l0Ni8%2FcGFyYW09dnNsYmc%3D" data-img="assets/kits/6.png" onclick="selectPkg(this)">
+            <div class="pw-radio-dot"></div>
+            <div class="pw-info">
+              <span class="pw-pkg">GET 06 BOTTLES</span>
+              <span class="pw-days">360 DAYS</span>
+            </div>
+            <div class="pw-price">
+              <span class="pw-total">$294</span>
+              <span class="pw-per">$49 / BOTTLE</span>
+              <span class="pw-ship free">+FREE US SHIPPING</span>
+            </div>
+            <span class="pw-badge">SAVE $780</span>
+          </div>
+          <div class="pw-option" data-href="https://buygoods.com/secure/checkout.html?sessid2=sessid20261220135817038&amp;aff_id=21106&amp;account_id=13943&amp;product_codename=csp3&amp;redirect=aHR0cHM6Ly9nZXRjbGVhbmx1bmdzLmNvbS9iZy92Mi91cHNlbGwta2l0My8%2FcGFyYW09dnNsYmc%3D" data-img="assets/kits/3.png" onclick="selectPkg(this)">
+            <div class="pw-radio-dot"></div>
+            <div class="pw-info">
+              <span class="pw-pkg">GET 03 BOTTLES</span>
+              <span class="pw-days">180 DAYS</span>
+            </div>
+            <div class="pw-price">
+              <span class="pw-total">$207</span>
+              <span class="pw-per">$69 / BOTTLE</span>
+              <span class="pw-ship free">+FREE US SHIPPING</span>
+            </div>
+          </div>
+          <div class="pw-option" data-href="https://buygoods.com/secure/checkout.html?sessid2=sessid20261220135817038&amp;aff_id=21106&amp;account_id=13943&amp;product_codename=csp2&amp;redirect=aHR0cHM6Ly9nZXRjbGVhbmx1bmdzLmNvbS9iZy92Mi91cHNlbGwta2l0Mi8%2FcGFyYW09dnNsYmc%3D" data-img="assets/kits/2.png" onclick="selectPkg(this)">
+            <div class="pw-radio-dot"></div>
+            <div class="pw-info">
+              <span class="pw-pkg">GET 02 BOTTLES</span>
+              <span class="pw-days">120 DAYS</span>
+            </div>
+            <div class="pw-price">
+              <span class="pw-total">$158</span>
+              <span class="pw-per">$79 / BOTTLE</span>
+              <span class="pw-ship paid">+SHIPPING</span>
+            </div>
+          </div>
+        </div>
+        <a href="https://buygoods.com/secure/checkout.html?sessid2=sessid20261220135817038&amp;aff_id=21106&amp;account_id=13943&amp;product_codename=csp6&amp;redirect=aHR0cHM6Ly9nZXRjbGVhbmx1bmdzLmNvbS9iZy92Mi91cHNlbGwta2l0Ni8%2FcGFyYW09dnNsYmc%3D" class="pw-cta-btn">ADD TO CART</a>
+        <img class="pw-payments" src="assets/img/cards.webp" alt="Payment methods">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     GUARANTEE + WAVES
+══════════════════════════════════════ -->
+<div style="position:relative;margin-top:0">
+  <svg viewBox="0 0 1200 50" preserveAspectRatio="none" style="display:block;width:100%;height:50px" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,32 C150,4 350,48 600,24 C850,4 1050,48 1200,32 L1200,50 L0,50Z" fill="#E7F1EA"></path>
+  </svg>
+</div>
+<section id="guarantee">
+  <div class="container">
+    <div class="guarantee-inner sr">
+      <img src="assets/img/guarantee-badge.webp" alt="60-Day Money Back Guarantee" class="guarantee-seal">
+      <div class="guarantee-text">
+        <h2>100% Satisfaction 60-Day Money Back Guarantee</h2>
+        <p>We're so confident you'll love your results that we back CleanLungs® with a 100% satisfaction, 60-day money-back guarantee. Start using it as soon as it arrives and, as you continue your routine, you could begin to feel the difference of clearer airways and easier, more comfortable breathing — supporting your lungs and overall respiratory wellness day after day. If you're not completely satisfied for any reason, just contact us and we'll refund every penny. No burocracy, no questions asked. Zero risk, total confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div style="position:relative;margin-bottom:0">
+  <svg viewBox="0 0 1200 50" preserveAspectRatio="none" style="display:block;width:100%;height:50px" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,16 C150,48 350,0 600,24 C850,48 1050,0 1200,16 L1200,0 L0,0Z" fill="#CFE6D8"></path>
+  </svg>
+</div>
+
+<!-- ══════════════════════════════════════
+     WRITTEN TESTIMONIALS
+══════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <span class="section-label sr" style="display:block;text-align:center">What Our Customers Say</span>
+    <h2 class="section-title sr" style="text-align:center">Thousands Of Happy Reviews</h2>
+
+    <div class="testimonial-grid">
+
+      <div class="testimonial-card sr">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I was skeptical about another wellness product, but CleanLungs became part of my morning routine fast. Breathing feels more comfortable through the day."</p>
+        <div class="testimonial-foot">
+          <div class="testimonial-avatar">J</div>
+          <div>
+            <p class="testimonial-name">James R.</p>
+            <p class="testimonial-loc">Ohio, USA</p>
+          </div>
+        </div>
+        <span class="verified-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>Verified Buyer</span>
+      </div>
+
+      <div class="testimonial-card sr">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"A couple of sprays and I'm set. Easy to use and easy to stick with — it's a simple way to support my respiratory routine."</p>
+        <div class="testimonial-foot">
+          <div class="testimonial-avatar">C</div>
+          <div>
+            <p class="testimonial-name">Carlos M.</p>
+            <p class="testimonial-loc">Texas, USA</p>
+          </div>
+        </div>
+        <span class="verified-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>Verified Buyer</span>
+      </div>
+
+      <div class="testimonial-card sr">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I went with the 6-bottle pack for the free shipping and savings, and I'm glad I committed. It's become a regular part of my day."</p>
+        <div class="testimonial-foot">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <p class="testimonial-name">Anthony D.</p>
+            <p class="testimonial-loc">Florida, USA</p>
+          </div>
+        </div>
+        <span class="verified-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>Verified Buyer</span>
+      </div>
+
+      <div class="testimonial-card sr">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Simple to use, easy to remember. I've tried other routines I kept forgetting — this one just works for me."</p>
+        <div class="testimonial-foot">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <p class="testimonial-name">Robert K.</p>
+            <p class="testimonial-loc">Arizona, USA</p>
+          </div>
+        </div>
+        <span class="verified-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>Verified Buyer</span>
+      </div>
+
+      <div class="testimonial-card sr">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Customer service was quick to answer my questions and shipping was faster than expected. Solid experience overall."</p>
+        <div class="testimonial-foot">
+          <div class="testimonial-avatar">D</div>
+          <div>
+            <p class="testimonial-name">Daniel S.</p>
+            <p class="testimonial-loc">California, USA</p>
+          </div>
+        </div>
+        <span class="verified-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>Verified Buyer</span>
+      </div>
+
+      <div class="testimonial-card sr">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I like that it's a clean, botanical approach. It fits right into my daily wellness habits without any fuss."</p>
+        <div class="testimonial-foot">
+          <div class="testimonial-avatar">M</div>
+          <div>
+            <p class="testimonial-name">Marcus T.</p>
+            <p class="testimonial-loc">Georgia, USA</p>
+          </div>
+        </div>
+        <span class="verified-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>Verified Buyer</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FAQ
+══════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <span class="section-label sr" style="display:block;text-align:center">Common Questions</span>
+    <h2 class="section-title sr" style="text-align:center;margin-bottom:40px">Frequently Asked Questions</h2>
+    <div class="faq-list">
+
+      <div class="faq-item sr">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I use CleanLungs®?
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+        <div class="faq-a">Use the spray as directed on the label as part of your daily routine. For best results, use it consistently alongside a healthy lifestyle — no pills, no mixing, just a simple spray.</div>
+      </div>
+
+      <div class="faq-item sr">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How long until I notice a difference?
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+        <div class="faq-a">Everyone is different. Many people like to use CleanLungs® consistently for several weeks as part of their routine. For the best experience, a 120–360 day supply gives your routine time to become a steady daily habit.</div>
+      </div>
+
+      <div class="faq-item sr">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What is CleanLungs®?
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+        <div class="faq-a">CleanLungs® is a botanical spray formulated to support respiratory wellness — including healthy lung capacity, clear and open airways, and your body's natural respiratory defenses. It is support for your breathing, not a treatment or cure for any condition.</div>
+      </div>
+
+      <div class="faq-item sr">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can I use CleanLungs® if I'm already on medication?
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+        <div class="faq-a">If you are currently taking prescription medication, are pregnant or nursing, or have a medical condition, please consult your healthcare provider before use. CleanLungs® is a dietary supplement and is not intended to replace prescribed treatments.</div>
+      </div>
+
+      <div class="faq-item sr">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How many bottles should I order?
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+        <div class="faq-a">For best results, we recommend the 6-bottle supply. It gives you a full routine to experience CleanLungs®, comes with free fast US shipping, saves you $780, and is fully protected by our 60-day money-back guarantee — so there's no risk.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PRICING #2
+══════════════════════════════════════ -->
+<section id="pricing2" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="pricing-intro">
+      <span class="section-label sr">Limited Time</span>
+      <h2 class="section-title sr">Start Your Routine Today</h2>
+      <p class="section-sub sr">Join thousands who've already made the switch. Choose your supply and experience the CleanLungs difference.</p>
+    </div>
+    <div class="pricing-widget sr">
+      <div class="pw-image">
+        <img src="assets/kits/6.png" alt="CleanLungs® — Respiratory Support &amp; Lung Health Spray">
+      </div>
+      <div class="pw-selector">
+        <div class="pw-stars">★★★★★</div>
+        <div>
+          <span class="pw-title-brand">CleanLungs®</span>
+          <span class="pw-title-name">RESPIRATORY<br>SPRAY</span>
+        </div>
+        <div class="pw-options">
+          <div class="pw-option selected" data-href="https://buygoods.com/secure/checkout.html?sessid2=sessid20261220135817038&amp;aff_id=21106&amp;account_id=13943&amp;product_codename=csp6&amp;redirect=aHR0cHM6Ly9nZXRjbGVhbmx1bmdzLmNvbS9iZy92Mi91cHNlbGwta2l0Ni8%2FcGFyYW09dnNsYmc%3D" data-img="assets/kits/6.png" onclick="selectPkg(this)">
+            <div class="pw-radio-dot"></div>
+            <div class="pw-info">
+              <span class="pw-pkg">GET 06 BOTTLES</span>
+              <span class="pw-days">360 DAYS</span>
+            </div>
+            <div class="pw-price">
+              <span class="pw-total">$294</span>
+              <span class="pw-per">$49 / BOTTLE</span>
+              <span class="pw-ship free">+FREE US SHIPPING</span>
+            </div>
+            <span class="pw-badge">SAVE $780</span>
+          </div>
+          <div class="pw-option" data-href="https://buygoods.com/secure/checkout.html?sessid2=sessid20261220135817038&amp;aff_id=21106&amp;account_id=13943&amp;product_codename=csp3&amp;redirect=aHR0cHM6Ly9nZXRjbGVhbmx1bmdzLmNvbS9iZy92Mi91cHNlbGwta2l0My8%2FcGFyYW09dnNsYmc%3D" data-img="assets/kits/3.png" onclick="selectPkg(this)">
+            <div class="pw-radio-dot"></div>
+            <div class="pw-info">
+              <span class="pw-pkg">GET 03 BOTTLES</span>
+              <span class="pw-days">180 DAYS</span>
+            </div>
+            <div class="pw-price">
+              <span class="pw-total">$207</span>
+              <span class="pw-per">$69 / BOTTLE</span>
+              <span class="pw-ship free">+FREE US SHIPPING</span>
+            </div>
+          </div>
+          <div class="pw-option" data-href="https://buygoods.com/secure/checkout.html?sessid2=sessid20261220135817038&amp;aff_id=21106&amp;account_id=13943&amp;product_codename=csp2&amp;redirect=aHR0cHM6Ly9nZXRjbGVhbmx1bmdzLmNvbS9iZy92Mi91cHNlbGwta2l0Mi8%2FcGFyYW09dnNsYmc%3D" data-img="assets/kits/2.png" onclick="selectPkg(this)">
+            <div class="pw-radio-dot"></div>
+            <div class="pw-info">
+              <span class="pw-pkg">GET 02 BOTTLES</span>
+              <span class="pw-days">120 DAYS</span>
+            </div>
+            <div class="pw-price">
+              <span class="pw-total">$158</span>
+              <span class="pw-per">$79 / BOTTLE</span>
+              <span class="pw-ship paid">+SHIPPING</span>
+            </div>
+          </div>
+        </div>
+        <a href="https://buygoods.com/secure/checkout.html?sessid2=sessid20261220135817038&amp;aff_id=21106&amp;account_id=13943&amp;product_codename=csp6&amp;redirect=aHR0cHM6Ly9nZXRjbGVhbmx1bmdzLmNvbS9iZy92Mi91cHNlbGwta2l0Ni8%2FcGFyYW09dnNsYmc%3D" class="pw-cta-btn">ADD TO CART</a>
+        <img class="pw-payments" src="assets/img/cards.webp" alt="Payment methods">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer id="footer">
+  <p class="footer-logo">Clean<span>Lungs</span>®</p>
+  <div class="footer-links">
+    <a href="https://getcleanlungs.com/bg/v2/contact-us" target="_blank" rel="noopener">Contact Us</a>
+    <a href="https://getcleanlungs.com/bg/v2/privacy" target="_blank" rel="noopener">Privacy</a>
+    <a href="https://getcleanlungs.com/bg/v2/terms" target="_blank" rel="noopener">Terms</a>
+    <a href="https://getcleanlungs.com/bg/v2/refunds" target="_blank" rel="noopener">Returns &amp; Refunds</a>
+    <a href="https://getcleanlungs.com/bg/v2/shipping" target="_blank" rel="noopener">Shipping</a>
+  </div>
+  <p class="footer-disclaimer">
+    BuyGoods is the retailer of this product. BuyGoods is a registered trademark of BuyGoods, a Delaware corporation located at 1201 N Orange Street Suite #7223, Wilmington, DE, 19801, USA and used by permission. BuyGoods' role as retailer does not constitute an endorsement, approval or review of this product or any claim, statement or opinion used in promotion of this product. Statements on this website have not been evaluated by the Food and Drug Administration. Products are not intended to diagnose, treat, cure or prevent any disease.
+  </p>
+  <p class="footer-copyright">Copyright © 2026 CleanLungs®. All Rights Reserved.</p>
+</footer>
+
+<script>
+/* ─── SCROLL REVEAL ───────────────────────────────────── */
+(function(){
+  const els = document.querySelectorAll('.sr,.sr-left,.sr-right');
+  if(!els.length) return;
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}});
+  },{threshold:.12});
+  els.forEach(el=>io.observe(el));
+})();
+
+/* ─── PRICING WIDGET SELECTION ───────────────────────── */
+function selectPkg(el){
+  const opts = el.closest('.pw-options').querySelectorAll('.pw-option');
+  opts.forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  const widget = el.closest('.pricing-widget');
+  const btn = el.closest('.pw-selector').querySelector('.pw-cta-btn');
+  if(btn && el.dataset.href) btn.href = el.dataset.href;
+  const img = widget.querySelector('.pw-image img');
+  if(img && el.dataset.img) img.src = el.dataset.img;
+}
+
+/* ─── FAQ TOGGLE ──────────────────────────────────────── */
+function toggleFaq(btn){
+  const answer = btn.nextElementSibling;
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a.open').forEach(a=>{a.classList.remove('open');a.previousElementSibling.classList.remove('open')});
+  if(!isOpen){answer.classList.add('open');btn.classList.add('open')}
+}
+
+/* ─── TESTIMONIAL VIDEOS: MUTE TOGGLE + AUTOPLAY ON SCROLL ─ */
+function toggleMute(btn){
+  const video = btn.previousElementSibling;
+  video.muted = !video.muted;
+  btn.querySelector('.icon-muted').style.display = video.muted ? 'block' : 'none';
+  btn.querySelector('.icon-unmuted').style.display = video.muted ? 'none' : 'block';
+}
+(function(){
+  const videos = document.querySelectorAll('#video-testimonials video');
+  if(!videos.length) return;
+  const vio = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.play().catch(()=>{})}
+      else{entry.target.pause()}
+    });
+  },{threshold:.5});
+  videos.forEach(v=>vio.observe(v));
+})();
+</script>
+
+</body></html>

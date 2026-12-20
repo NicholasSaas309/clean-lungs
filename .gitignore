@@ -1,0 +1,9 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Node / tooling (not used, but just in case)
+node_modules/
+.vercel/
